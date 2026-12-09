@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONUSP 홈페이지 시안</title>
+<meta name="claude:search" content="브랜드 경험 에이전시 오너스피(ONUSP)의 회사 홈페이지 시안입니다. 회사 소개와 ON+US+P 이름의 의미, 사업 영역, 협업 브랜드와 인증, 포럼·컨퍼런스·워크샵·전시 등 행사 포트폴리오, 연락처로 구성된 한 페이지 사이트입니다. 표지에는 실제 행사 사진이 흐르는 띠, 문의 섹션에는 회사소개서 표지 같은 파랑 배경과 원형 로고 배지, 흰 바탕의 둥근 카드를 쓰고, 포트폴리오는 분야별로 걸러 보거나 검색할 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 단정한 회사 소개, 이야기하듯 차분하게 (참고 페이지의 말투)
+   IDEA: ON(방향) + US(우리) + P(사람) — 세 원이 겹쳐 하나가 되는 연결
+   PICTURE: 표지 하단에 실제 행사 사진이 천천히 흐르는 띠, 문의 섹션은 회사소개서 표지처럼 브랜드 파랑 위 사선 리본과 원형 로고 배지
+   COLOUR and TYPE: 흰 바탕, 브랜드 파랑 #1E66FF · 하늘 #7FD6FF · 연두 #9EE58F · 주황 #FFB347, Noto Sans KR 900/700/400
+   LAYOUT: 가운데 정렬 표지 → 연파랑 소개 밴드 → 장 머리말 + 둥근 카드 → 분야별 포트폴리오 → 연락처 에필로그 */
+:root{color-scheme:light;
+  --bg:#fff;--soft:#F2F6FD;--ink:#1B1F27;--ink2:#4A5262;--mute:#868FA0;
+  --blue:#1E66FF;--cover:#125BF8;--deep:#1450D8;--sky:#7FD6FF;--lime:#9EE58F;--sun:#FFB347;--teal:#00D3B8;--pink:#FF9DC9;
+  --green:#1F9E45;--orange:#E07F00;--line:rgba(27,31,39,.10);
+  --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.narrow{max-width:720px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:25;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .badge{width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.logo .badge img{width:40px;height:auto;display:block}
+.menu{margin-left:auto;display:flex;gap:2px}
+.menu a{flex:none;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink2);padding:10px 12px;border-radius:999px}
+.menu a:hover{background:var(--soft);color:var(--ink)}
+.menu a.cta{background:var(--blue);color:#fff;margin-left:6px}
+.menu a.cta:hover{background:var(--deep)}
+
+/* HERO */
+.hero{text-align:center;padding:68px 0 0;position:relative;overflow:hidden}
+.kv .mark{display:grid;place-items:center;width:clamp(104px,26vw,136px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:var(--blue);box-shadow:0 18px 38px -18px rgba(30,102,255,.75)}
+.kv .mark img{display:block;width:88%;height:auto}
+.kv .sub{display:block;margin-top:clamp(18px,4.5vw,24px);font-size:clamp(15px,4vw,17px);font-weight:500;color:var(--ink2);letter-spacing:-.01em}
+.kv .sub i{font-style:normal;color:#C3C9D4;margin:0 .45em}
+.kv .sub b{font-weight:700;color:var(--blue);letter-spacing:.08em}
+.hero h1{font-weight:700;font-size:clamp(22px,5.4vw,30px);line-height:1.5;letter-spacing:-.02em;margin-top:38px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:16px;color:var(--ink2);margin:16px auto 0;max-width:620px;line-height:1.9;text-align:center;text-wrap:balance}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid rgba(30,102,255,.28);color:var(--blue);transition:.2s;background:#fff}
+.btn.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.reel{display:grid;gap:12px;margin-top:40px;padding-bottom:30px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.reel{cursor:grab;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.reel.dragging{cursor:grabbing}
+.reel.dragging .shot{pointer-events:none}
+.reel .row{display:flex;gap:12px;padding-right:12px;width:max-content;will-change:transform}
+.reel .shot,.reel img{-webkit-user-drag:none}
+.reel .shot{position:relative;display:block;flex:none;width:clamp(200px,21vw,266px);aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--soft);color:#fff;text-decoration:none}
+.reel .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.reel .cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;text-align:left;background:linear-gradient(transparent 25%,rgba(10,30,90,.82));opacity:0;transition:opacity .25s}
+.reel .cap b{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reel .cap small{font-size:12px;opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel .cap small::after{content:" · 자세히 보기 →"}
+.reel .shot:hover .cap,.reel .shot:focus-visible .cap{opacity:1}
+.reel .shot:hover img{transform:scale(1.05)}
+/* COVER (문의 섹션: 회사소개서 표지 스타일, 브랜드 파랑 + 사선 리본 + 원형 배지) */
+.cover{position:relative;overflow:hidden;background:var(--cover);color:#fff;text-align:center}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover>.wrap,.cover>.badge-lg{position:relative}
+.cover .btn{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+.cover .btn.fill{background:#fff;border-color:#fff;color:var(--cover)}
+.cover .btn:hover{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
+.cover .btn.fill:hover{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.badge-lg{display:block;width:clamp(104px,13vw,140px);height:auto;margin:56px auto 44px}
+@media (prefers-reduced-motion:no-preference){.cover .bg .drift{animation:drift 24s ease-in-out infinite alternate}.cover .bg .drift2{animation:drift 30s ease-in-out -8s infinite alternate-reverse}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-28px,22px)}}
+
+/* section heads */
+.ch-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.ch-num{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;flex:none}
+.ch-title{font-size:clamp(20px,4.6vw,26px);font-weight:900;letter-spacing:-.02em;flex:none}
+.ch-head::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-6px)}
+.ch-lead{color:var(--ink2);margin:-6px 0 24px;max-width:640px}
+.ch-lead b,.ch-lead span{display:block;text-wrap:balance}
+.ch-lead b{color:var(--blue)}
+
+/* ABOUT */
+.about{padding:64px 0 72px;background:var(--soft)}
+.quote{font-size:clamp(19px,4.6vw,25px);font-weight:700;line-height:1.7;text-wrap:balance;text-align:center}
+.quote .ln{display:block;font-style:normal;text-wrap:balance}.quote .nw{font-style:normal;white-space:nowrap}
+.quote span{color:var(--blue);background:linear-gradient(transparent 62%,rgba(30,102,255,.13) 0)}
+.venn{margin:34px auto 0;max-width:560px}
+.venn svg{width:100%;height:auto;display:block}
+.venn-cap{text-align:center;margin-top:10px;font-weight:700;color:var(--blue);font-size:17px;line-height:1.7}
+.about p.body{margin:26px auto 0;max-width:720px;color:var(--ink2);line-height:1.95;text-align:center}
+.about p.body span{display:block;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px}
+.stat{padding:20px 6px;text-align:center;background:#fff;border-radius:18px;border:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(26px,7vw,34px);font-weight:900;color:var(--blue);line-height:1.1;letter-spacing:-.02em}
+.stat:first-child b{color:var(--green)}.stat:last-child b{color:var(--orange)}
+.stat small{font-size:13px;color:var(--mute)}
+.facts{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 20px}
+.facts div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.facts div:first-child{border-top:0}
+.facts dt{color:var(--mute)}.facts dd{font-weight:500}
+
+/* SERVICE */
+.chapter{padding:64px 0 16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px 20px;position:relative;box-shadow:0 10px 28px -20px rgba(30,102,255,.4);display:flex;flex-direction:column;transition:opacity .9s ease,transform .9s ease,box-shadow .25s,border-color .25s}
+@media (hover:hover){.card:hover{border-color:rgba(30,102,255,.25);box-shadow:0 18px 36px -24px rgba(30,102,255,.6)}}
+.svc .arrow{width:56px;height:56px}
+.svc .no{position:absolute;top:20px;right:22px;font-size:22px;font-weight:900;color:var(--soft);-webkit-text-stroke:1.2px rgba(30,102,255,.35)}
+.svc h3{font-size:18px;font-weight:700;margin-top:16px;letter-spacing:-.02em}
+.svc p{font-size:15px;color:var(--ink2);line-height:1.8;margin-top:6px}
+.svc ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:13px;color:var(--ink2);background:var(--soft);border-radius:999px;padding:3px 10px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.panel{background:var(--soft);border-radius:22px;padding:24px 22px}
+.panel h3{font-size:17px;font-weight:700}
+.panel p{font-size:14.5px;color:var(--ink2);margin-top:4px;line-height:1.75}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brands span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;letter-spacing:-.01em}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.cert{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:10px;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cert:hover{border-color:rgba(30,102,255,.35);box-shadow:0 12px 24px -16px rgba(30,102,255,.6);transform:translateY(-2px)}
+.cert .paper{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;background:var(--soft);overflow:hidden}
+.cert .paper img{position:absolute;top:8%;left:50%;translate:-50% 0;height:84%;width:auto;aspect-ratio:1240/1754;background:#fff;border-radius:3px;box-shadow:0 6px 14px -8px rgba(10,30,90,.5);transition:scale .25s}
+.cert:hover .paper img{scale:1.05}
+.cert .zoom{position:absolute;right:8px;bottom:8px;width:28px;height:28px;padding:6px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ink2);box-shadow:0 3px 10px -5px rgba(0,0,0,.4);transition:color .2s}
+.cert:hover .zoom{color:var(--blue)}
+.cert .ct{display:flex;flex-direction:column;gap:1px;padding:0 4px}
+.cert b{display:flex;align-items:flex-start;gap:7px;font-size:14.5px;line-height:1.4}
+.cert b svg{width:18px;height:18px;flex:none;margin-top:1px}
+.cert small{font-size:12.5px;color:var(--mute);padding-left:25px;white-space:nowrap}
+@media (min-width:1100px){.split{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr)}.certs{grid-template-columns:repeat(4,minmax(0,1fr))}.cert{padding:6px 6px 10px}.cert .ct{padding:0 3px}.cert .paper{aspect-ratio:4/5}.cert b{font-size:14px}.cert small{padding-left:0;font-size:12px;letter-spacing:-.01em}}
+@media (max-width:640px){.cert{padding:6px 6px 10px}.cert .ct{padding:0 2px}.cert b{font-size:13.5px;gap:6px}.cert b svg{width:16px;height:16px;margin-top:2px}.cert small{font-size:11.5px;padding-left:0;white-space:nowrap;letter-spacing:-.01em}}
+.cviewer{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;overflow:visible}
+.cviewer::backdrop{background:rgba(12,20,44,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.cviewer[open]{animation:vin .25s ease}
+.cv-stage{position:relative;height:min(84vh,1000px);max-width:92vw;aspect-ratio:1240/1754}
+.cv-stage img{display:block;width:100%;height:100%;object-fit:contain;background:#fff center/cover no-repeat;border-radius:10px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.cviewer figcaption{margin-top:12px;text-align:center;color:#fff;display:flex;flex-direction:column;gap:2px}
+.cviewer figcaption b{font-size:16px}
+.cviewer figcaption span{font-size:13px;opacity:.75}
+@media (max-width:640px){.cv-stage{height:auto;width:92vw}}
+
+/* PORTFOLIO finder */
+.finder{position:sticky;top:60px;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:10px 0 8px;margin-top:4px}
+.finder .row{display:flex;gap:12px;align-items:center}
+.finder input{flex:0 1 320px;height:40px;padding:0 14px 0 38px;border-radius:999px;font:inherit;font-size:16px;border:1px solid var(--line);color:var(--ink);outline:none;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23868FA0' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center/15px}
+.finder input:focus{border-color:var(--blue);background-color:#fff}
+.chips{display:flex;flex-wrap:wrap;margin-top:8px}
+.chip{position:relative;font:inherit;font-size:14px;font-weight:500;color:var(--ink2);background:transparent;border:0;border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px;white-space:nowrap}
+.chip+.chip::before{content:"";position:absolute;left:0;top:50%;width:1px;height:12px;margin-top:-6px;background:rgba(27,31,39,.16)}
+.chip:hover{background:var(--soft);color:var(--ink)}
+.chip.on,.chip.on:hover{background:var(--blue);color:#fff}
+.chip.on::before,.chip.on+.chip::before{opacity:0}
+.chip b{font-size:12px;color:var(--mute);margin-left:3px}
+.chip.on b{color:rgba(255,255,255,.8)}
+
+.cat{padding-top:40px;scroll-margin-top:170px}
+.cat-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.cat-head h3{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.cat-head small{font-size:13px;color:var(--mute);font-weight:500}
+.cat-head i{width:12px;height:12px;border-radius:50%;flex:none;align-self:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.work{padding:0;overflow:hidden;scroll-margin-top:170px}
+.work.flash{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,102,255,.35),0 18px 36px -24px rgba(30,102,255,.6)}
+.work .ph{aspect-ratio:16/9;background:var(--soft);position:relative;overflow:hidden}
+.work .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+@media (hover:hover){.work:hover .ph img{transform:scale(1.04)}}
+.work .ph svg{position:absolute;inset:0;width:100%;height:100%}
+.work .ph span{position:absolute;left:12px;bottom:10px;font-size:12.5px;color:var(--ink2);background:rgba(255,255,255,.9);padding:3px 10px;border-radius:999px}
+.work .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.work .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.work .meta b{color:var(--blue);font-weight:700}
+.work .meta time{color:var(--mute);white-space:nowrap}
+.work h4{font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.02em;margin-top:6px}
+.work .place{font-size:13px;color:var(--green);font-weight:700;margin-top:8px;display:flex;gap:6px}
+.work .place::before{content:"—"}
+.work p{font-size:14.5px;color:var(--ink2);line-height:1.8;margin-top:6px}
+.empty{display:none;text-align:center;padding:60px 0;color:var(--mute)}
+
+/* CONTACT */
+.contact{padding:96px 0 0;margin-top:64px}
+.contact .eyebrow{font-weight:700;color:var(--sky);font-size:15px;letter-spacing:.08em}
+.contact h2{font-size:clamp(26px,6.6vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;text-wrap:balance;margin-top:8px}
+.contact p.msg{color:rgba(255,255,255,.85);margin-top:16px;line-height:1.95}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:30px auto 0;max-width:960px;text-align:left}
+.info div{background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px}
+.info small{display:block;font-size:13px;color:var(--mute)}
+.info span,.info a{font-weight:700;font-size:15px;overflow-wrap:anywhere;text-decoration:none}
+.info a:hover{color:var(--blue)}
+
+.totop{position:fixed;right:16px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:18px;box-shadow:0 8px 20px -8px rgba(30,102,255,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;cursor:pointer}
+.totop.show{opacity:1;pointer-events:auto}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.viewer[open]{animation:none}.rv{opacity:1;transform:none;transition:none}.cover .bg .drift,.cover .bg .drift2{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:959px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .menu a:not(.cta){display:none}
+  .hero{padding-top:46px}
+  .hero h1{margin-top:28px}
+  .grid4,.grid3,.info{grid-template-columns:minmax(0,1fr)}
+  .card{border-radius:18px}
+  .about,.chapter{padding-top:44px}
+  .finder input{flex:1 1 auto}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-22px;padding-inline:16px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .facts div{grid-template-columns:5.5em minmax(0,1fr)}
+}
+/* 행사 상세 팝업 */
+.work .open{position:absolute;inset:0;z-index:2;width:100%;background:none;border:0;border-radius:inherit;cursor:pointer}
+.work .open:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.work .ph .cnt{left:auto;right:10px;display:inline-flex;align-items:center;gap:5px;color:#fff;background:rgba(14,22,48,.62);font-weight:500;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.work .ph .cnt svg{position:static;width:14px;height:14px}
+html{scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+.viewer{border:0;padding:0;margin:auto;width:min(1120px,94vw);max-width:none;max-height:min(92vh,760px);border-radius:24px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 30px 80px -30px rgba(10,30,90,.55)}
+.viewer::backdrop{background:rgba(12,20,44,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.viewer[open]{animation:vin .25s ease}
+@keyframes vin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.vbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;max-height:inherit}
+.vmedia{background:#0E1630;display:flex;flex-direction:column;min-width:0}
+.stage{position:relative;height:min(calc((min(1120px,94vw) - 340px) / 1.5),calc(min(92vh,760px) - 84px));touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:center/contain no-repeat}
+.vcount{position:absolute;left:14px;top:14px;font-size:12.5px;font-weight:500;color:#fff;background:rgba(0,0,0,.45);padding:3px 11px;border-radius:999px;letter-spacing:.02em}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.5);display:grid;place-items:center}
+.vnav.prev{left:14px}.vnav.next{right:14px}
+.vnav:hover{background:#fff;color:var(--blue)}
+.vthumbs{display:flex;gap:8px;padding:12px 14px;overflow-x:auto;scrollbar-width:none}
+.vthumbs::-webkit-scrollbar{display:none}
+.vthumbs button{flex:none;width:76px;aspect-ratio:4/3;border:0;padding:0;border-radius:8px;overflow:hidden;background:#24304d;opacity:.5;cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:opacity .2s}
+.vthumbs button:hover{opacity:.85}
+.vthumbs button.on{opacity:1;outline-color:var(--sky)}
+.vthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.viewer.single .vnav,.viewer.single .vthumbs,.viewer.single .vcount{display:none}
+.viewer.single .stage{height:min(calc((min(1120px,94vw) - 340px) / 1.5 + 84px),min(92vh,760px))}
+.vinfo{padding:34px 30px 26px;display:flex;flex-direction:column;overflow-y:auto;min-height:0}
+.vcat{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink2);background:var(--soft);padding:4px 12px 4px 10px;border-radius:999px}
+.vcat i{width:9px;height:9px;border-radius:50%}
+.vinfo .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-top:18px}
+.vinfo .meta b{color:var(--blue);font-weight:700}
+.vinfo .meta time{color:var(--mute)}
+.vinfo h3{font-size:22px;font-weight:700;line-height:1.45;letter-spacing:-.02em;margin-top:6px;text-wrap:balance}
+.vinfo .place{font-size:14px;color:var(--green);font-weight:700;margin-top:10px;display:flex;gap:6px}
+.vinfo .place::before{content:"—"}
+.vinfo .place[hidden]{display:none}
+.vinfo p{font-size:15px;color:var(--ink2);line-height:1.85;margin-top:12px}
+.vevents{display:flex;gap:8px;margin-top:auto;padding-top:24px}
+.vevents button{flex:1;font:inherit;font-size:14px;font-weight:500;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 12px;cursor:pointer;white-space:nowrap}
+.vevents button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.vevents button:disabled{opacity:.35;cursor:default}
+.vclose{position:absolute;right:12px;top:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+.vclose:hover{color:var(--blue)}
+@media (max-width:860px){
+  .viewer{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+  .vbox{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%;max-height:none;overflow-y:auto}
+  .stage,.viewer.single .stage{height:auto;aspect-ratio:16/10}
+  .vinfo{overflow:visible;padding:24px 20px 28px}
+  .vinfo h3{font-size:20px}
+  .vnav{width:38px;height:38px;font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ONUSP 처음으로"><span class="badge"><img src="img/logo.png" alt="" width="180" height="190"></span>ONUSP</a>
+    <div class="menu">
+      <a href="#about">회사 소개</a>
+      <a href="#service">사업 영역</a>
+      <a href="#portfolio">포트폴리오</a>
+      <a href="#contact" class="cta">문의하기</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kv rv">
+      <span class="mark"><img src="img/logo.png" alt="오너스피 로고" width="180" height="190"></span>
+      <span class="sub">브랜드와 세상과의 연결<i>·</i><b>BRAND MAKERS</b></span>
+    </div>
+    <h1 class="rv">사람과 사람을 연결해<br><em>의미 있는 변화</em>를 만들어갑니다</h1>
+    <p class="lead rv">기획부터 디자인, 제작, 현장 운영까지.<br>브랜드가 세상과 만나는 순간을 오너스피가 처음부터 끝까지 함께 만듭니다.</p>
+    <div class="btns rv">
+      <a class="btn fill" href="#portfolio">포트폴리오 보기 →</a>
+      <a class="btn" href="#contact">프로젝트 문의</a>
+    </div>
+  </div>
+  <div class="reel" data-reel aria-label="행사 사진 · 누르면 해당 포트폴리오로 이동"></div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap narrow">
+    <div class="ch-head rv"><span class="ch-title">회사 소개</span></div>
+    <p class="quote rv">ONUSP는 <span>우리가 나아갈 방향</span> 위에서,<i class="ln">사람과 사람을 연결해 <i class="nw">의미 있는 변화를 만들어갑니다.</i></i></p>
+    <figure class="venn rv" aria-label="ON(방향)과 US(우리)가 책임으로, US(우리)와 P(사람)가 차별화된 고유의 강점으로 겹쳐 ONUSP가 됩니다">
+      <svg viewBox="0 -34 500 274" aria-hidden="true">
+        <defs><clipPath id="vA"><circle cx="110" cy="120" r="100"/></clipPath><clipPath id="vB"><circle cx="250" cy="120" r="100"/></clipPath></defs>
+        <circle cx="110" cy="120" r="100" fill="#7FD6FF"/>
+        <circle cx="250" cy="120" r="100" fill="#9EE58F"/>
+        <circle cx="390" cy="120" r="100" fill="#FFB347"/>
+        <circle cx="250" cy="120" r="100" fill="#00D3B8" clip-path="url(#vA)"/>
+        <circle cx="390" cy="120" r="100" fill="#FF9DC9" clip-path="url(#vB)"/>
+        <g font-family="Noto Sans KR, sans-serif" text-anchor="middle">
+          <text x="88" y="132" font-size="50" font-weight="900" fill="#fff">ON</text>
+          <text x="250" y="132" font-size="50" font-weight="900" fill="#fff">US</text>
+          <text x="412" y="132" font-size="50" font-weight="900" fill="#fff">P</text>
+          <text x="88" y="172" font-size="16" font-weight="700" fill="#1B1F27">방향</text>
+          <text x="250" y="172" font-size="16" font-weight="700" fill="#1B1F27">우리</text>
+          <text x="412" y="172" font-size="16" font-weight="700" fill="#1B1F27">사람</text>
+          <text x="180" y="132" font-size="34" font-weight="900" fill="#fff">+</text>
+          <text x="320" y="132" font-size="34" font-weight="900" fill="#fff">+</text>
+          <text x="180" y="-12" font-size="15" font-weight="700" fill="#0B8C7A">책임</text>
+          <text x="320" y="-12" font-size="15" font-weight="700" fill="#C9447F">차별화된 고유의 강점</text>
+          <path d="M180 -2V44M320 -2V44" stroke="#1B1F27" stroke-opacity=".25" stroke-width="1"/>
+        </g>
+      </svg>
+      <figcaption class="venn-cap">우리들이 만나 나아갈 방향과 책임을 더하고,<br>차별화된 고유의 강점으로 연결되다</figcaption>
+    </figure>
+    <p class="body rv"><span>브랜드와 세상과의 연결을 꿈꾸는 일은 언제나 즐겁습니다.</span><span>꿈에서 그치지 않고 여러분이 꿈꾸는 연결을 실현해 오늘보다 나은 내일을 만드는 일이 우리를 가슴 뛰게 만들죠.</span><span>브랜드 메이커스 오너스피는 브랜드와 세상과의 연결을 통해 의미 있는 변화를 꿈꿉니다.</span></p>
+    <div class="stats rv">
+      <div class="stat"><b>2021</b><small>설립</small></div>
+      <div class="stat"><b id="statWorks">0</b><small>수행 프로젝트</small></div>
+      <div class="stat"><b>4</b><small>기업 인증</small></div>
+    </div>
+    <dl class="facts rv">
+      <div><dt>회사명</dt><dd>주식회사 오너스피 (ONUSP Inc.)</dd></div>
+      <div><dt>대표이사</dt><dd>김예진</dd></div>
+      <div><dt>설립일</dt><dd>2021년 6월 1일</dd></div>
+      <div><dt>주요 사업</dt><dd>전시·컨벤션 및 행사 대행업, 인물 사진 및 행사용 영상 촬영업</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter" id="service">
+  <div class="wrap">
+    <div class="ch-head rv"><span class="ch-title">사업 영역</span></div>
+    <p class="ch-lead rv"><b>SCALE UP THE CREATIVE.</b><span>우리의 도움이 브랜드 가치와 강력한 Presence가 될 수 있도록.</span></p>
+    <div class="grid4" id="services"></div>
+    <div class="split">
+      <div class="panel rv">
+        <h3>함께한 브랜드</h3>
+        <p>국내외 주요 브랜드와 함께하며 쌓아 온 프로젝트 기반 협업 역량입니다.</p>
+        <div class="brands" id="brands"></div>
+      </div>
+      <div class="panel rv">
+        <h3>인증</h3>
+        <p>정부 및 자치단체, 정부투자기관인 공공기관의 우선구매 대상 기업입니다.</p>
+        <div class="certs" id="certs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="portfolio">
+  <div class="wrap">
+    <div class="ch-head rv"><span class="ch-title">포트폴리오</span></div>
+  </div>
+  <div class="finder">
+    <div class="wrap">
+      <div class="row"><input id="q" type="search" placeholder="행사명·브랜드 검색" aria-label="포트폴리오 검색"></div>
+      <div class="chips" id="chips" aria-label="분야별로 보기"></div>
+    </div>
+  </div>
+  <div class="wrap" id="list"></div>
+  <div class="wrap empty" id="empty">찾으시는 프로젝트가 없어요.<br>다른 이름으로 검색해 보세요.</div>
+</section>
+
+<section class="contact cover" id="contact">
+  <svg class="bg" data-ribbons aria-hidden="true"></svg>
+  <div class="wrap">
+    <p class="eyebrow rv">CONTACT</p>
+    <h2 class="rv">지금 여러분이 꿈꾸는<br>연결은 무엇인가요?</h2>
+    <p class="msg rv">여러분은 연결을 통해 어떤 의미 있는 변화를 꿈꾸시나요?<br>그 이야기를 오너스피와 함께 현실로 만들어 보세요.</p>
+    <div class="info rv">
+      <div><small>대표 메일</small><a href="mailto:onusp_official@onusp.kr">onusp_official@onusp.kr</a></div>
+      <div><small>대표 번호</small><a href="tel:02-866-0601">02-866-0601</a></div>
+      <div><small>주소</small><span>서울특별시 강서구 마곡중앙로 111 롯데캐슬 르웨스트웍스</span></div>
+      <div><small>인스타그램</small><a href="https://www.instagram.com/onusp_official/" target="_blank" rel="noopener">@onusp_official</a></div>
+    </div>
+    <div class="btns rv"><a class="btn fill" href="mailto:onusp_official@onusp.kr">프로젝트 문의 메일 보내기</a><a class="btn" href="https://www.instagram.com/onusp_official/" target="_blank" rel="noopener">인스타그램</a></div>
+  </div>
+  <img class="badge-lg rv" src="img/logo.png" alt="" width="180" height="190" loading="lazy">
+</section>
+<button type="button" class="totop" id="totop" aria-label="맨 위로">↑</button>
+<dialog class="viewer" id="viewer" aria-labelledby="vTitle">
+  <button type="button" class="vclose" id="vClose" aria-label="닫기">×</button>
+  <div class="vbox">
+    <div class="vmedia">
+      <div class="stage" id="vStage">
+        <img id="vImg" alt="">
+        <span class="vcount" id="vCount"></span>
+        <button type="button" class="vnav prev" id="vPrev" aria-label="이전 사진">‹</button>
+        <button type="button" class="vnav next" id="vNext" aria-label="다음 사진">›</button>
+      </div>
+      <div class="vthumbs" id="vThumbs"></div>
+    </div>
+    <div class="vinfo">
+      <span class="vcat" id="vCat"></span>
+      <div class="meta"><b id="vBrand"></b><time id="vDate"></time></div>
+      <h3 id="vTitle"></h3>
+      <div class="place" id="vPlace"></div>
+      <p id="vDesc"></p>
+      <div class="vevents"><button type="button" id="vPrevEv">← 이전 행사</button><button type="button" id="vNextEv">다음 행사 →</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="cviewer" id="cviewer" aria-labelledby="cvTitle">
+  <figure>
+    <div class="cv-stage" id="cvStage">
+      <img id="cvImg" alt="">
+      <button type="button" class="vclose" id="cvClose" aria-label="닫기">×</button>
+      <button type="button" class="vnav prev" id="cvPrev" aria-label="이전 인증서">‹</button>
+      <button type="button" class="vnav next" id="cvNext" aria-label="다음 인증서">›</button>
+    </div>
+    <figcaption><b id="cvTitle"></b><span id="cvMeta"></span></figcaption>
+  </figure>
+</dialog>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C = {b:'#1E66FF', d:'#1450D8', s:'#7FD6FF', g:'#9EE58F', o:'#FFB347', t:'#00D3B8', p:'#FF9DC9'};
+
+// 사업 영역 (회사소개서 4쪽)
+const ARROW = c => `<svg class="arrow" viewBox="0 0 56 56" aria-hidden="true"><path d="M20 8h28v28h-9V23.4L14.4 48 8 41.6 32.6 17H20Z" fill="${c}"/></svg>`;
+const SERVICES = [
+  [C.s, '올인원 시스템', '한 번에 끝내는 올인원 기획과 시스템, 실행까지. A부터 Z까지 한 번에 해결합니다.', ['기획','시스템','실행']],
+  [C.g, '프로젝트 기획', '브랜드의 목표에 맞는 제안서를 쓰고, 기획과 운영을 대행합니다.', ['제안서 작성','기획 및 운영 대행']],
+  [C.s, 'Design Artwork', '행사의 얼굴이 되는 키 비주얼을 개발하고, 쓰임에 맞게 변주합니다.', ['Key Visual 개발','Variation']],
+  [C.g, '전시 및 제작', '부스와 출력물, 인쇄물까지 현장에 필요한 것을 직접 만듭니다.', ['부스 제작','출력물·인쇄물 제작']]
+];
+document.getElementById('services').innerHTML = SERVICES.map(([c,t,d,tags],i) =>
+  `<article class="card svc rv">${ARROW(c)}<span class="no">0${i+1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+
+const BRANDS = ['Google','YouTube','G마켓','toss','Unity','Riot Games','SK innovation E&S','Medtronic','DREAMLINE','CHAI','BANANACULTURE','BIGPICTURE'];
+document.getElementById('brands').innerHTML = BRANDS.map(b => `<span>${esc(b)}</span>`).join('');
+const CHECK = c => `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="${c}"/><path d="m5.8 10.2 2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// 인증서: [이름, 색, 유효기간 끝, 쪽 이미지들] — 원본은 드라이브의 확인서 PDF (법인등록번호는 가리고 열람용 표시를 넣음)
+const CERTS = [['여성기업 확인서',C.p,'2027.07.05',['women']],['창업기업 확인서',C.s,'2028.05.25',['startup']],['중소기업 확인서',C.g,'2027.03.31',['sme']],['직접생산확인증명서',C.o,'2028.08.26',['direct','direct2']]];
+const CPAGES = CERTS.flatMap(([t, , until, pages]) => pages.map((f, j) => ({t, until, src: `certs/${f}.jpg`, small: `certs/${f}-s.jpg`, page: pages.length > 1 ? `${j + 1}/${pages.length}쪽` : ''})));
+const ZOOM = '<svg class="zoom" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12.8 12.8 4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+document.getElementById('certs').innerHTML = CERTS.map(([t, c, until, pages]) =>
+  `<button type="button" class="cert" data-p="${CPAGES.findIndex(p => p.t === t)}" aria-label="${esc(t)} 크게 보기"><span class="paper"><img src="certs/${pages[0]}-s.jpg" alt="" width="150" height="212" loading="lazy">${ZOOM}</span><span class="ct"><b>${CHECK(c)}<span>${esc(t).replace('직접생산', '직접생산<wbr>')}</span></b></span></button>`).join('');
+
+// 포트폴리오 (회사소개서 9~72쪽) — [분야, 정렬용 날짜, 표시 날짜, 행사명, 브랜드, 장소, 소개, 사진]
+const CATS = [['seminar','포럼·세미나',C.s],['conf','컨퍼런스',C.b],['corp','임직원·워크샵',C.g],['game','게임',C.p],['expo','전시·체험',C.o],['fest','페스티벌·기념행사',C.t],['sports','스포츠',C.g],['kids','키즈',C.o]];
+const WORKS = [
+ ['seminar','2022.05','2022.05.10','AWS ExecLeaders & Women Leaders Forum','AWS','조선 팰리스 서울 강남','클라우드와 디지털 혁신을 이끄는 기업 리더를 위한 포럼. 글로벌 기업 임원들의 리더십 노하우를 나누고, 첫 번째 Women Leaders Forum을 함께 열었습니다.','p10'],
+ ['seminar','2023.05','2023.05.31','AI Soul Forum 창립기념식','국회의원 김민석 의원실','국회도서관 대강당','인공지능 기본법 제정과 윤리규범 표준화를 논의하기 위해 광주광역시·경기연구원·국가평생교육진흥원의 후원으로 추진한 창립기념식입니다.','p11'],
+ ['seminar','2023.06','2023.06.13','NVIDIA BEYOND FAST PC방 업그레이드 세미나','NVIDIA','플로렌스 파티하우스 수원점','수원 지역 PC방 사업주를 위한 세미나. 최신 그래픽카드 데모 시연과 파트너 사업주께 감사의 마음을 담은 경품 행사를 진행했습니다.','p12'],
+ ['seminar','2023.10','2023.10.05','Unity APAC Industry Summit 2023','Unity','그랜드 인터컨티넨탈 서울 파르나스','유니티 최초의 아시아·태평양 통합 행사. 다양한 산업의 실제 사례와 최신 기술 시연, 직접 체험하는 공간과 전문가 실시간 상담 공간을 운영했습니다.','p13'],
+ ['seminar','2023.12','2023.12.13','Snowflake × Nexon ABM 세미나','Snowflake','넥슨코리아 1994홀','모노레이크 프로젝트 사용 사례 발표 세미나. 추억의 뽑기와 Snowflake × Nexon 후드 집업 Swag으로 참여 열기를 더했습니다.','p14'],
+ ['seminar','2024.03','2024.03.12','비즈니스 리더를 위한 성공적인 생성형 AI 도입 로드맵','Megazone Cloud','인터컨티넨탈 서울 코엑스','메가존클라우드와 AWS가 준비한 생성형 AI 세미나. 국내 도입 사례를 나누고, 현장에서 1:1 맞춤 기술 상담 ‘무엇이든 물어보생’을 운영했습니다.','p15'],
+ ['seminar','2024.05','2024.05.30','Google Cloud Innovation Day for Retail & Manufacturing','Google Cloud','앰배서더 서울 풀만 호텔','리테일·제조 분야 관계자들을 초대해 기업이 현장에 바로 적용할 수 있는 Google의 생성형 AI 솔루션과 적용 사례를 소개했습니다.','p16'],
+ ['seminar','2024.06','2024.06 – 12','2024 YouTube Creator Club','YouTube','피치스 도원','분야별 크리에이터를 초대한 Creator Club을 6회에 걸쳐 기획·운영했습니다. 제작 노하우와 수익 창출, 크리에이터 간 네트워킹 프로그램을 담았습니다.','p17'],
+ ['seminar','2024.07','2024.07.04','Google for Startups Accelerator: AI First Graduation','Google for Startups Accelerator','코사이어티 서울숲','AI 기반 스타트업 리더들을 위한 교육과 졸업 수료식을 진행했습니다.','p18'],
+ ['seminar','2025.01','2025.01.20','2025 NVIDIA RTX AI Day','NVIDIA','코엑스 Studio 159','RTX 50 시리즈 출시에 앞서 미디어와 인플루언서를 초청해 블랙웰 아키텍처를 소개하고 직접 체험하는 자리를 마련했습니다.','p19'],
+ ['seminar','2025.03','2025.03 – 11','2025 YouTube Creator Club & Shopping Star','YouTube','','Female Edition부터 YTCC Live Show까지 4회의 Creator Club과 YT Shopping Star 행사를 기획·운영했습니다.','p20'],
+ ['seminar','2025.04','2025.04.07 – 11','GFSA 킥오프','Google for Startups Accelerator','구글 스타트업 캠퍼스','Google for Startups Accelerator의 시작을 알리는 오리엔테이션과 부트캠프. 구글 엔지니어·전문가와의 네트워킹과 기술·비즈니스 과제 진단 세션을 진행했습니다.','p21'],
+ ['seminar','2025.06','2025.06.23','GFSA Demo Day','Google for Startups Accelerator','성수 코사이어티','멘토링과 기술 지원을 마친 스타트업들이 투자자와 업계 관계자, 구글 전문가 앞에서 성과와 솔루션을 발표한 행사입니다.','p22'],
+ ['seminar','2026.04','2026.04.27 – 30','GFSA Bootcamp Week','Google for Startups Accelerator','구글 스타트업 캠퍼스','10주 프로그램의 시작을 알리는 3일간의 몰입형 부트캠프. 구글 전문가와의 네트워킹과 과제 진단 세션을 운영했습니다.','p23'],
+ ['seminar','2026.09','2026.09.03','YouTube Creator Club Brand Deal Edition','YouTube','안다즈 서울 강남 비욘드 더 글라스','YouTube Partnerships와 연계해 브랜드 딜 노하우를 나누고, 크리에이터와 브랜드를 직접 연결했습니다.','p24'],
+ ['conf','2022.05','2022.05.16','제주맥주 Brewing Day 2022','제주맥주','여의도 글래드 호텔','브루잉 데이 ‘2022 한국맥주 2.0, 비전과 포트폴리오’를 열고 미래 성장 동력 전략을 발표했습니다.','p26'],
+ ['conf','2022.10','2022.10.08','라이즈 오브 킹덤즈 3주년 유저 감사 간담회','아프리카TV','그래비티 서울 판교','“세계 문명이여, 한국을 맞이하라!” 3주년을 기념해 많은 유저들과 소중한 시간을 보낸 오프라인 간담회입니다.','p27'],
+ ['conf','2023.09','2023.09.17','제20회 국제동양학술대회 (ICOM)','국제동양의학회','서울대학교 글로벌공학교육센터','‘통합의학으로서의 전통의학’을 주제로 국제동양의학회가 주최하고 대한한의사협회가 주관한 학술대회입니다.','p28'],
+ ['conf','2025.09','2025.09.04','Google Chrome Connect 2025','Google Cloud','소피텔 앰배서더 서울 라티튜드 32','기업 IT 리더를 위한 인사이트·네트워킹 행사. 코스 요리와 제미나이 기반 AI 키오스크로 참가자 맞춤 칵테일을 제공했습니다.','p29'],
+ ['conf','2025.10','2025.10.19 – 20','G마켓 셀러 컨퍼런스','G마켓','코엑스 오디토리움','G마켓의 미래 청사진과 글로벌 수출·셀러 지원책을 공유한 대규모 행사. 무대 연출과 시각 요소, 프로그램 운영까지 통합 기획·제작했습니다.','p30'],
+ ['conf','2025.11','2025.11.19 – 20','TOSS GUARDIANS 25','TOSS','코엑스 그랜드볼룸','토스와 계열사 보안 전문가들이 모인 대형 컨퍼런스. 무대 연출과 세션 운영, 동선, 시각 요소를 하나의 톤앤매너로 구성했습니다.','p31'],
+ ['conf','2026.03','2026.03.24 – 26','Google Chrome Connect 2026','Google Chrome','세빛섬 MOOD SEOUL','Chrome의 최신 Enterprise·AI 기술로 보안과 업무 생산성의 혁신 방향을 제시하고, 실제 비즈니스 적용 사례를 나눈 컨퍼런스입니다.','p32'],
+ ['conf','2026.10','2026.10.13 – 14','AWS Partner Executive Connect','AWS','조선 팰리스 서울 강남','AWS 주요 파트너사 경영진이 모여 AI·클라우드 기반 비즈니스 혁신과 성장 전략을 나눈 컨퍼런스입니다.','p33'],
+ ['conf','2026.10','2026.10.19 – 22','Google for Education HE & K12','Google for Education','구글 스타트업 캠퍼스','초·중등과 고등교육 관계자들이 모여 Google의 AI와 디지털 기술로 미래 교육의 방향을 모색한 컨퍼런스입니다.','p34'],
+ ['conf','2026.11','2026.11.26','G마켓 Global Beauty Conference','G마켓','G마켓 성수 신사옥','국내 뷰티 브랜드·셀러와 함께 글로벌 뷰티 트렌드와 해외 진출 전략을 나눈 컨퍼런스입니다.','p35'],
+ ['corp','2022.07','2022.07.19','Medtronic FY23 Townhall Meeting','Medtronic','인터컨티넨탈 서울 코엑스','지난 한 해의 성과를 돌아보고 새로운 FY23의 도약을 함께 시작한 타운홀 미팅. 인력과 운영 파트를 맡았습니다.','p37'],
+ ['corp','2023.07','2023.07.13 – 14','드림인 한마음 워크샵 2023','DREAMLINE','엘리시안 강촌','계열사 임직원 160여 명이 함께한 워크샵. 숲속 정원 액티비티와 선포식, 장기근속 시상, 네트워킹 파티를 진행했습니다.','p38'],
+ ['corp','2023.12','2023.12.18','SK E&S 임원·팀장 송년 워크샵','SK E&S','세빛섬 플로팅아일랜드','‘함께 키워 나가는 우리의 행복’을 주제로 리더의 노고를 치하하고 퇴임 임원의 제2막을 응원한 송년 행사. 나눔 경매와 10가지 부대 프로그램을 운영했습니다.','p39'],
+ ['corp','2025.09','2025.09.25 – 26','드림인 한마음 워크샵 2025','DREAMLINE','써닝리더십센터 연수원','계열사 임직원 160여 명의 소통과 화합을 위한 런닝맨 프로그램과 타운홀 미팅을 진행했습니다.','p40'],
+ ['corp','2026.09','2026.09.10 – 11','드림인 한마음 워크샵 2026','DREAMLINE','좋은아침HRD센터','임직원 130여 명이 함께한 한마음 체육대회와 비전을 나누는 타운홀 미팅을 진행했습니다.','p41'],
+ ['game','2021.11','2021.11.18','PGC 2021 미디어데이','KRAFTON','파라다이스시티 클럽 크로마','배틀그라운드 e스포츠 최고 권위 대회 PUBG Global Championship이 2년 만에 열리며 진행한 미디어데이입니다.','p43'],
+ ['game','2024.08','2024.08','VALORANT CHAMPIONS SEOUL PC방 Take Over','RIOT GAMES','전국 PC방','발로란트 챔피언스 서울 개최를 알리기 위해 전국 PC방을 현수막과 배너로 브랜딩했습니다.','p44'],
+ ['game','2024.08','2024.08.21','VALORANT 개발자들의 PC방 어택!','RIOT GAMES','강남 포탈 PC방','발로란트 개발자·인플루언서와 만나는 밋업. Q&A 세션과 개발자와 겨루는 이벤트 매치를 운영했습니다.','p45'],
+ ['expo','2022.02','2022.02.18 – 03.02','호라이즌 포비든 웨스트 조형물 전시','PlayStation','롯데월드몰 아트리움','게임 출시를 맞아 캐릭터 조형물을 설치하고, 인증 사진 SNS 이벤트를 함께 진행했습니다.','p47'],
+ ['expo','2022.02','2022.02.28 – 03.09','PlayStation GT7 런칭 프로모션','PlayStation','피치스 도원','그란 투리스모 25주년과 GT7 출시를 기념해 희귀 차량과 레전드 카를 피치스 스타일로 재해석한 열흘간의 쇼케이스입니다.','p48'],
+ ['expo','2022.11','2022.11.04 · 2023.08.25','방송미디어 직업체험전 9회·10회','한국전파진흥협회','9회 누리꿈스퀘어 · 10회 DDP 아트홀 2관, 컨퍼런스홀','방송미디어 분야를 꿈꾸는 학생들이 현업인과 소통하며 진로를 탐색한 직업체험전입니다.','p49'],
+ ['expo','2022.12','2022.12.30 – 31','PICO 4 (G)I-DLE VR Concert','PICO','공간 알베르','K팝 최초의 인터랙티브 VR 콘서트 ‘포 네버랜드’ 공개 현장을 운영했습니다.','p50'],
+ ['expo','2025.10','2025.10.23 – 26','제네시스 챔피언십 Michelob Ultra 부스','OB맥주','우정힐스 컨트리클럽','단독 공식 맥주 후원사 부스를 운영하고 퍼팅·타이머 챌린지 등 관람객 이벤트를 진행했습니다.','p51'],
+ ['expo','2026.11','2026.11.22 – 01.10','CHAI Communication 크리스마스 트리 전시','CHAI Communication','CHAI Communication 신사옥','신사옥 마당에 5m 대형 트리와 데코레이션으로 겨울 전시 공간을 만들었습니다.','p52'],
+ ['fest','2022.09','2022.09.03','Google Play Indie Game Festival 2022','Google Play','ASSA 아트홀','유망 인디 게임 개발사를 발굴하는 페스티벌. Top 3 시상식과 Top 20 전시를 운영했습니다.','p54'],
+ ['fest','2023.04','2023.04.19 – 23','한국관광공사 장애인의 날 기념 행사','한국관광공사','하이커 그라운드','‘Tour4all’을 주제로 한 무장애 관광 홍보 행사. #WeThe15 보라색 점등과 VR 공감 체험, 점자 명함 만들기, 휠체어 체험을 운영했습니다.','p55'],
+ ['fest','2023.04','2023.04.24','드림마크원 인천 데이터센터 착공식','DREAMMARK1','드림마크원 인천 데이터센터','생성형 AI 전용 데이터센터의 착공을 기념하는 경과 보고와 시삽식을 진행했습니다.','p56'],
+ ['fest','2023.11','2023.11.30','Google ML Bootcamp 2023 Korea Graduation','Google','카페 캠프통','구글 머신러닝 부트캠프 4기의 수료를 축하한 졸업식. 학사모와 가운, 금메달, 포토부스로 3개월의 여정을 마무리했습니다.','p57'],
+ ['fest','2023.12','2023.12.19','드림마크원 인천 데이터센터 준공식','DREAMMARK1','드림마크원 인천 데이터센터','준공 기념 공식 행사와 테이프 커팅 세리머니, 데이터센터 투어를 진행했습니다.','p58'],
+ ['fest','2024.10','2024.10.18','Google ML Bootcamp 2024 졸업식','Google','레이어스튜디오 41','졸업생 300여 명과 성과를 축하하고, 선배 현직자의 커리어 토크와 네트워킹으로 대장정을 마무리했습니다.','p60'],
+ ['fest','2024.10','2024.10.24','SK E&S 10월 행복콘서트','SK E&S','SK서린빌딩','창립기념을 맞아 공모전과 에코백 만들기, 캐리커처, 인생네컷, 럭키 드로우 등 다양한 프로그램을 운영했습니다.','p61'],
+ ['fest','2026.11','2026.11.17','SKI E&S APOLLO LAB FESTIVAL','SKI E&S','종로타워','AI 혁신 실험의 여정과 성과를 공유하고 새로운 AX 미션을 다짐한 구성원 페스티벌입니다.','p63'],
+ ['fest','2026.11','2026.11.04 – 05','CHAI 대학생 AI 광고 공모전 시상식','CHAI Communication','CHAI Communication 신사옥','AI 기술과 창의적인 아이디어가 만난 대학생 광고 작품을 조명하고 차세대 광고 인재를 응원한 시상식입니다.','p62'],
+ ['fest','2026.12','2026.12.04','제20회 G마켓 상생페스티벌 시상식','G마켓','신세계 남산 트리니티 홀','G마켓과 중소상공인이 함께 만든 상생의 성과를 조명하고 우수 참여 기업을 기념한 시상식입니다.','p64'],
+ ['sports','2022.10','2022.10.01 – 02','2022 K리그 퀸컵','한국프로축구연맹','천안 재능교육연수원','여성 축구 활성화와 팬 참여 확대를 위한 K리그 공식 행사. 선수·팬·구단이 함께하는 체험형 프로그램을 운영했습니다.','p66'],
+ ['sports','2024.08','2024.08.04','에픽세븐 월드 아레나 챔피언십','스마일게이트','롯데 피트인','스마일게이트의 인기 게임 에픽세븐의 월드 챔피언십 대회를 개최했습니다.','p67'],
+ ['sports','2024.08','2024.08 – 12','라이프플러스 스포츠 뷰잉파티','한화 LIFEPLUS','','야구, e스포츠, 프리미어리그 팬들을 초청한 라플뷰잉파티. 다양한 굿즈와 프로그램으로 만족도를 높였습니다.','p68'],
+ ['kids','2023.10','2023.10.27 – 28','아이가 행복입니다 해피투게더 경북','조선일보','안동시 탈춤공원','경상북도와 안동시가 주최하고 조선일보가 주관한 가족 참여형 문화 행사. 이틀간 2,000여 명이 찾았고, 12가지 체험과 공연을 운영했습니다.','p71'],
+ ['kids','2026.05','2026.05.05','우리금융 우리드림 스포츠데이','우리금융그룹','인천 송림체육관','어린이날을 맞아 아동 200명을 초청해 농구·배구·사격·당구 선수단과 함께한 사회공헌 스포츠 체험 행사입니다.','p72']
+];
+document.getElementById('statWorks').textContent = WORKS.length;
+
+const PENDING = (c,i) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="${120+i*6}" cy="200" r="78" fill="${C.s}"/><circle cx="${190+i*6}" cy="200" r="78" fill="${C.g}" opacity=".9"/><circle cx="${260+i*4}" cy="200" r="78" fill="${C.o}" opacity=".85"/>
+  <rect x="${28+i*10}" y="58" width="34" height="122" rx="3" fill="${c}"/><circle cx="${250-i*12}" cy="54" r="14" fill="${C.p}"/></svg><span>사진 준비 중</span>`;
+// 행사별 추가 현장 사진 수 (photos/more/pNN-1.jpg …). 팝업 사진은 대표 1장 + 현장 최대 4장, 모두 5장까지
+const MORE = {p10:4,p11:4,p12:4,p13:4,p14:4,p15:4,p16:4,p17:4,p18:4,p19:4,p20:4,p21:4,p22:4,p23:4,p24:4,p26:4,p27:4,p28:4,p29:4,p30:4,p31:4,p32:4,p33:4,p34:4,p35:4,p37:4,p38:4,p39:4,p40:4,p41:4,p43:4,p44:4,p45:4,p47:4,p48:4,p49:4,p50:4,p51:4,p52:3,p54:4,p55:4,p56:4,p57:4,p58:4,p60:4,p61:4,p62:4,p63:4,p64:4,p66:4,p67:4,p68:4,p71:4,p72:4};
+const CAM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8.5 6 10 3.5h4L15.5 6"/><circle cx="12" cy="13" r="3.6"/></svg>`;
+const list = document.getElementById('list');
+list.innerHTML = CATS.map(([k,label,col]) => {
+  const items = WORKS.filter(w => w[0] === k).sort((a,b) => b[1].localeCompare(a[1]));
+  return `<section class="cat" data-cat="${k}"><div class="cat-head rv"><i style="background:${col}"></i><h3>${esc(label)}</h3><small>${items.length}건</small></div><div class="grid3">` +
+    items.map(([,,date,title,brand,place,desc,img],i) => `<article class="card work rv" id="w-${img}" data-q="${esc((title+brand+place+label).replace(/\s/g,'').toLowerCase())}">
+      <div class="ph">${img ? `<img src="photos/${img}.jpg" alt="${esc(title)} 현장 사진" loading="lazy" width="640" height="360"><span class="cnt">${CAM}${1 + (MORE[img] || 0)}</span>` : PENDING(col,i%4)}</div>
+      <div class="body"><div class="meta"><b>${esc(brand)}</b><time>${esc(date)}</time></div>
+      <h4>${esc(title)}</h4>${place ? `<div class="place">${esc(place)}</div>` : ''}<p>${esc(desc)}</p></div>${img ? `<button type="button" class="open" aria-label="${esc(title)} 사진 ${1 + (MORE[img] || 0)}장 크게 보기"></button>` : ''}</article>`).join('') + `</div></section>`;
+}).join('');
+
+// 찾기: 분야 칩 + 검색
+const q = document.getElementById('q'), chips = document.getElementById('chips'), empty = document.getElementById('empty');
+let cat = '';
+chips.innerHTML = [['','전체',WORKS.length], ...CATS.map(([k,l]) => [k,l,WORKS.filter(w => w[0]===k).length])]
+  .map(([k,l,n]) => `<button type="button" class="chip${k?'':' on'}" data-cat="${k}">${esc(l)}<b>${n}</b></button>`).join('');
+const finder = document.querySelector('.finder');
+const toList = () => { const top = list.getBoundingClientRect().top + scrollY - finder.offsetHeight - 70; if (scrollY > top) scrollTo({top, behavior:'smooth'}); };
+function apply(scroll) {
+  const t = q.value.replace(/\s/g,'').toLowerCase();
+  let shown = 0;
+  list.querySelectorAll('.cat').forEach(sec => {
+    let any = 0;
+    const ok = !cat || sec.dataset.cat === cat;
+    sec.querySelectorAll('.work').forEach(c => { const hit = ok && (!t || c.dataset.q.includes(t)); c.style.display = hit ? '' : 'none'; if (hit) { any++; c.classList.add('in'); } });
+    sec.style.display = any ? '' : 'none';
+    if (any) sec.querySelector('.cat-head').classList.add('in');
+    shown += any;
+  });
+  empty.style.display = shown ? 'none' : 'block';
+  if (scroll) toList();
+}
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  cat = b.dataset.cat;
+  chips.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+  if (chips.scrollWidth > chips.clientWidth) chips.scrollTo({left: b.offsetLeft - (chips.clientWidth - b.offsetWidth) / 2, behavior:'smooth'});
+  apply(true);
+});
+q.addEventListener('input', () => apply(false));
+
+// 표지 키비주얼: 실제 현장 사진이 흐르는 띠
+const REEL = [['p64','p31','p30','p43','p17','p48','p38','p57','p29'], ['p13','p47','p22','p71','p16','p66','p50','p54','p33']];
+const reel = document.querySelector('[data-reel]');
+const BY_IMG = Object.fromEntries(WORKS.map(w => [w[7], w]));
+const shot = (x, dup) => { const w = BY_IMG[x]; return `<a class="shot" href="#w-${x}" draggable="false"${dup ? ' tabindex="-1" aria-hidden="true"' : ''} aria-label="${esc(w[3])} 자세히 보기"><img src="photos/${x}.jpg" alt="" width="640" height="360" draggable="false"><span class="cap"><b>${esc(w[3])}</b><small>${esc(w[4])} · ${esc(w[2])}</small></span></a>`; };
+const COPIES = 3; // 넓은 화면에서도 띠가 비지 않도록 같은 줄을 세 번 이어 붙임
+reel.innerHTML = REEL.map((row, r) => `<div class="row${r % 2 ? ' rev' : ''}">${Array.from({length: COPIES}, (_, c) => row.map(x => shot(x, c > 0)).join('')).join('')}</div>`).join('');
+// 사진을 누르면 필터를 풀고 해당 행사 카드로 이동해 잠깐 강조
+reel.addEventListener('click', e => {
+  const a = e.target.closest('.shot');
+  if (!a || (moved && e.detail)) { e.preventDefault(); return; } // 끌어서 넘긴 직후의 클릭은 이동하지 않음
+  e.preventDefault();
+  const card = document.getElementById(a.getAttribute('href').slice(1)); if (!card) return;
+  cat = ''; q.value = '';
+  chips.querySelectorAll('.chip').forEach((x, i) => x.classList.toggle('on', i === 0));
+  apply(false);
+  card.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1800);
+});
+// 띠 움직임: 두 줄이 서로 반대 방향으로 흐르고, 마우스로 끌거나 터치로 밀거나 트랙패드로 좌우로 넘길 수 있음
+const rows = [...reel.querySelectorAll('.row')].map((el, i) => ({el, x: 0, v: i % 2 ? 15 : -18, half: 0}));
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const FV = CSS.supports('selector(:focus-visible)') ? ':focus-visible' : ':focus';
+let hover = false, seen = true, drag = null, fling = 0, moved = false, last = performance.now();
+const measure = () => rows.forEach(r => { r.half = r.el.offsetWidth / COPIES; });
+const shift = d => rows.forEach(r => { r.x += d; });
+const draw = () => rows.forEach(r => {
+  if (r.half) { r.x %= r.half; if (r.x > 0) r.x -= r.half; } // 같은 사진 묶음이 반복되어 한 묶음 길이마다 되감아도 끊김이 없음
+  r.el.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0)`;
+});
+const tick = now => {
+  const dt = Math.min(now - last, 50) / 1000; last = now;
+  if (seen && !drag) {
+    if (fling) { shift(fling * dt); fling *= Math.pow(0.03, dt); if (Math.abs(fling) < 8) fling = 0; }
+    const paused = hover || still.matches || reel.querySelector(FV);
+    if (!paused) rows.forEach(r => { r.x += r.v * dt; });
+  }
+  if (seen) draw();
+  requestAnimationFrame(tick);
+};
+measure(); rows[1] && (rows[1].x = -rows[1].half * 0.4);
+new ResizeObserver(measure).observe(reel);
+new IntersectionObserver(([en]) => { seen = en.isIntersecting; }).observe(reel);
+requestAnimationFrame(tick);
+
+reel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+reel.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; if (drag && !drag.on) drag = null; });
+reel.addEventListener('dragstart', e => e.preventDefault());
+reel.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  drag = {id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, t: e.timeStamp, v: 0, on: false};
+  fling = 0; moved = false;
+});
+reel.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.on) {
+    const ax = Math.abs(e.clientX - drag.x0), ay = Math.abs(e.clientY - drag.y0);
+    if (ax < 6 && ay < 6) return;
+    if (ay > ax) { drag = null; return; } // 세로로 움직이면 페이지 스크롤로 둠
+    drag.on = moved = true; reel.classList.add('dragging');
+    try { reel.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  const dx = e.clientX - drag.x, dt = Math.max(e.timeStamp - drag.t, 1);
+  shift(dx);
+  drag.v = 0.7 * (dx / dt * 1000) + 0.3 * drag.v;
+  drag.x = e.clientX; drag.t = e.timeStamp;
+});
+const release = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (drag.on) {
+    reel.classList.remove('dragging');
+    fling = still.matches || e.timeStamp - drag.t > 90 ? 0 : Math.max(-2500, Math.min(2500, drag.v)); // 놓는 순간의 속도만큼 살짝 더 미끄러짐
+  }
+  drag = null;
+};
+addEventListener('pointerup', release);
+addEventListener('pointercancel', release);
+reel.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // 세로 휠은 페이지 스크롤 그대로
+  e.preventDefault(); fling = 0;
+  shift(-e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+}, {passive: false});
+// 문의 섹션 배경: 소개서 표지의 사선 리본(로고의 U자 곡선을 크게 키운 모양)과 작은 원
+const U = (x, y, w, len, col) => `<path d="M0 ${-len}V0a${w} ${w} 0 0 0 ${w*2} 0V${-len}" fill="none" stroke="${col}" stroke-width="${w*1.15}" stroke-linecap="round" transform="translate(${x} ${y}) rotate(-45)"/>`;
+const RIBBONS = `<svg class="bg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g class="drift">${U(150,330,78,520,'rgba(255,255,255,.07)')}${U(260,700,70,420,'rgba(0,40,200,.22)')}</g>
+  <g class="drift2">${U(930,260,96,620,'rgba(255,255,255,.06)')}${U(700,820,82,520,'rgba(255,255,255,.05)')}${U(1120,700,60,360,'rgba(0,40,200,.2)')}</g>
+  <circle cx="420" cy="640" r="24" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><circle cx="1010" cy="610" r="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/><circle cx="390" cy="230" r="18" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+</svg>`;
+document.querySelectorAll('[data-ribbons]').forEach(el => el.outerHTML = RIBBONS);
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12, rootMargin:'0px 0px -30px 0px'}) : null;
+document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+// 행사 상세 팝업: 카드를 누르면 대표 사진(큰 해상도)과 현장 사진, 행사 정보를 띄우고 좌우로 넘겨 봄
+const viewer = document.getElementById('viewer'), $v = id => document.getElementById(id);
+const vImg = $v('vImg'), vThumbs = $v('vThumbs'), vStage = $v('vStage');
+const CAT_BY = Object.fromEntries(CATS.map(c => [c[0], c]));
+let vCards = [], vIdx = 0, vPics = [], vPic = 0, vName = '';
+const showPic = i => {
+  vPic = (i + vPics.length) % vPics.length;
+  const [src, small] = vPics[vPic];
+  vImg.style.backgroundImage = small ? `url("${small}")` : 'none'; // 큰 사진을 받는 동안 이미 받아 둔 작은 사진을 먼저 보여 줌
+  vImg.src = src;
+  vImg.alt = `${vName} 현장 사진 ${vPic + 1}`;
+  $v('vCount').textContent = `${vPic + 1} / ${vPics.length}`;
+  [...vThumbs.children].forEach((b, k) => { b.classList.toggle('on', k === vPic); b.setAttribute('aria-current', k === vPic); });
+  const t = vThumbs.children[vPic];
+  if (t) vThumbs.scrollTo({left: t.offsetLeft - (vThumbs.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
+};
+const showWork = card => {
+  vIdx = vCards.indexOf(card);
+  const img = card.id.slice(2), [k, , date, title, brand, place, desc] = BY_IMG[img], [, label, col] = CAT_BY[k];
+  vName = title;
+  $v('vCat').innerHTML = `<i style="background:${col}"></i>${esc(label)}`;
+  $v('vBrand').textContent = brand; $v('vDate').textContent = date; $v('vTitle').textContent = title;
+  $v('vPlace').textContent = place; $v('vPlace').hidden = !place; $v('vDesc').textContent = desc;
+  vPics = [[`photos/lg/${img}.jpg`, `photos/${img}.jpg`], ...Array.from({length: MORE[img] || 0}, (_, j) => [`photos/more/${img}-${j + 1}.jpg`])];
+  vThumbs.innerHTML = vPics.map(([s, sm], j) => `<button type="button" aria-label="사진 ${j + 1}"><img src="${sm || s}" alt="" width="76" height="57"></button>`).join('');
+  viewer.classList.toggle('single', vPics.length < 2);
+  $v('vPrevEv').disabled = vIdx <= 0; $v('vNextEv').disabled = vIdx >= vCards.length - 1;
+  viewer.querySelector('.vbox').scrollTop = 0;
+  showPic(0);
+};
+list.addEventListener('click', e => {
+  const card = e.target.closest('.work'); if (!card || !card.querySelector('.open')) return;
+  vCards = [...list.querySelectorAll('.work')].filter(c => c.offsetParent); // 지금 걸러져 보이는 행사들 사이에서 이전·다음으로 이동
+  showWork(card);
+  document.documentElement.classList.add('lock');
+  viewer.showModal();
+});
+viewer.addEventListener('close', () => {
+  document.documentElement.classList.remove('lock');
+  const card = vCards[vIdx]; if (!card) return; // 팝업에서 다른 행사로 넘겼다면 닫을 때 그 카드 위치로
+  card.scrollIntoView({block: 'nearest'}); card.querySelector('.open').focus({preventScroll: true});
+});
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); }); // 바깥 어두운 곳을 누르면 닫힘
+$v('vClose').addEventListener('click', () => viewer.close());
+$v('vPrev').addEventListener('click', () => showPic(vPic - 1));
+$v('vNext').addEventListener('click', () => showPic(vPic + 1));
+vThumbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPic([...vThumbs.children].indexOf(b)); });
+$v('vPrevEv').addEventListener('click', () => vIdx > 0 && showWork(vCards[vIdx - 1]));
+$v('vNextEv').addEventListener('click', () => vIdx < vCards.length - 1 && showWork(vCards[vIdx + 1]));
+viewer.addEventListener('keydown', e => {
+  if (vPics.length < 2) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); showPic(vPic - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); showPic(vPic + 1); }
+});
+let sw = null; // 휴대폰에서 사진을 좌우로 밀어 넘기기
+vStage.addEventListener('pointerdown', e => { if (!e.target.closest('.vnav')) sw = [e.clientX, e.clientY]; });
+vStage.addEventListener('pointerup', e => {
+  if (!sw) return; const dx = e.clientX - sw[0], dy = e.clientY - sw[1]; sw = null;
+  if (vPics.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showPic(vPic + (dx < 0 ? 1 : -1));
+});
+vStage.addEventListener('pointercancel', () => { sw = null; });
+
+// 인증서 크게 보기: 카드를 누르면 해당 인증서를 띄우고, 좌우로 다른 인증서(쪽)로 넘김
+const cv = $v('cviewer'), cvImg = $v('cvImg');
+let cvAt = 0, cvFrom = null;
+const cvShow = i => {
+  cvAt = (i + CPAGES.length) % CPAGES.length;
+  const p = CPAGES[cvAt];
+  cvImg.style.backgroundImage = `url("${p.small}")`;
+  cvImg.src = p.src;
+  cvImg.alt = p.t + (p.page ? ' ' + p.page : '');
+  $v('cvTitle').textContent = p.t;
+  $v('cvMeta').textContent = (p.page ? `${p.page} · ` : '') + `${cvAt + 1} / ${CPAGES.length}`;
+};
+document.getElementById('certs').addEventListener('click', e => {
+  const b = e.target.closest('.cert'); if (!b) return;
+  cvFrom = b; cvShow(+b.dataset.p);
+  document.documentElement.classList.add('lock');
+  cv.showModal();
+});
+cv.addEventListener('close', () => { document.documentElement.classList.remove('lock'); if (cvFrom) cvFrom.focus({preventScroll: true}); });
+cv.addEventListener('click', e => { if (e.target === cv) cv.close(); });
+$v('cvClose').addEventListener('click', () => cv.close());
+$v('cvPrev').addEventListener('click', () => cvShow(cvAt - 1));
+$v('cvNext').addEventListener('click', () => cvShow(cvAt + 1));
+cv.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); cvShow(cvAt - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); cvShow(cvAt + 1); }
+});
+let csw = null;
+$v('cvStage').addEventListener('pointerdown', e => { if (!e.target.closest('button')) csw = [e.clientX, e.clientY]; });
+$v('cvStage').addEventListener('pointerup', e => {
+  if (!csw) return; const dx = e.clientX - csw[0], dy = e.clientY - csw[1]; csw = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) cvShow(cvAt + (dx < 0 ? 1 : -1));
+});
+$v('cvStage').addEventListener('pointercancel', () => { csw = null; });
+
+const totop = document.getElementById('totop');
+addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 700), {passive:true});
+totop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+}
+</script>
+</body>
+</html>
