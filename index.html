@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ONUSP 홈페이지 시안</title>
-<meta name="claude:search" content="브랜드 경험 에이전시 오너스피(ONUSP)의 회사 홈페이지 시안입니다. 회사 소개와 ON+US+P 이름의 의미, 사업 영역, 협업 브랜드와 인증, 포럼·컨퍼런스·워크샵·전시 등 행사 포트폴리오, 연락처로 구성된 한 페이지 사이트입니다. 표지에는 실제 행사 사진이 흐르는 띠, 문의 섹션에는 회사소개서 표지 같은 파랑 배경과 원형 로고 배지, 흰 바탕의 둥근 카드를 쓰고, 포트폴리오는 분야별로 걸러 보거나 검색할 수 있습니다.">
+<meta name="claude:search" content="브랜드 경험 에이전시 오너스피(ONUSP)의 회사 홈페이지 시안입니다. 회사 소개와 ON+US+P 이름의 의미, 사업 영역, 협업 브랜드와 인증, 포럼·컨퍼런스·워크샵·전시 등 행사 포트폴리오, 연락처로 구성된 한 페이지 사이트입니다. 표지에는 실제 행사 사진이 흐르는 띠, 문의 섹션에는 회사소개서 표지 같은 파랑 배경과 원형 로고 배지, 브랜드 색이 은은하게 번지는 배경 위에 애플 리퀴드 글래스 같은 반투명 유리 카드와 떠 있는 캡슐 메뉴를 쓰고, 포트폴리오는 분야별로 걸러 보거나 검색할 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
    IDEA: ON(방향) + US(우리) + P(사람) — 세 원이 겹쳐 하나가 되는 연결
    PICTURE: 표지 하단에 실제 행사 사진이 천천히 흐르는 띠, 문의 섹션은 회사소개서 표지처럼 브랜드 파랑 위 사선 리본과 원형 로고 배지
    COLOUR and TYPE: 흰 바탕, 브랜드 파랑 #1E66FF · 하늘 #7FD6FF · 연두 #9EE58F · 주황 #FFB347, Noto Sans KR 900/700/400
+   GLASS: 애플 리퀴드 글래스처럼, 브랜드 색 배경 위 반투명 유리 카드와 떠 있는 캡슐 메뉴 (맨 아래 LIQUID GLASS 블록)
    LAYOUT: 가운데 정렬 표지 → 연파랑 소개 밴드 → 장 머리말 + 둥근 카드 → 분야별 포트폴리오 → 연락처 에필로그 */
 :root{color-scheme:light;
   --bg:#fff;--soft:#F2F6FD;--ink:#1B1F27;--ink2:#4A5262;--mute:#868FA0;
@@ -270,6 +271,112 @@ html.lock{overflow:hidden}
   .vinfo h3{font-size:20px}
   .vnav{width:38px;height:38px;font-size:19px}
 }
+/* LIQUID GLASS: 브랜드 색이 은은하게 번지는 배경 위에 반투명 유리 카드, 떠 있는 캡슐 메뉴·필터 바, 빛을 받는 가장자리 */
+:root{--g-fill:linear-gradient(150deg,rgba(255,255,255,.76),rgba(255,255,255,.46));
+  --g-hi:linear-gradient(150deg,rgba(255,255,255,.94),rgba(255,255,255,.66));
+  --g-rim:linear-gradient(140deg,#fff,rgba(255,255,255,.3) 26%,rgba(255,255,255,0) 50%,rgba(255,255,255,.4) 80%,rgba(255,255,255,.95));
+  --g-bevel:inset 0 1px 1px rgba(255,255,255,.92),inset 0 -1px 1px rgba(255,255,255,.35);
+  --g-lift:0 0 0 .5px rgba(20,45,110,.08),0 14px 34px -16px rgba(20,45,110,.32),0 2px 6px -3px rgba(20,45,110,.12);
+  --g-blur:blur(22px) saturate(180%);
+  --g-tint:linear-gradient(180deg,rgba(70,134,255,.94),rgba(22,92,245,.94))}
+html{scroll-padding-top:86px}
+body{background:#F5F8FF}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(50vmax 44vmax at 6% 4%,rgba(30,102,255,.30),transparent 70%),
+    radial-gradient(44vmax 40vmax at 98% 12%,rgba(127,214,255,.58),transparent 70%),
+    radial-gradient(42vmax 38vmax at 2% 94%,rgba(158,229,143,.46),transparent 70%),
+    radial-gradient(46vmax 40vmax at 96% 98%,rgba(255,179,71,.36),transparent 70%),
+    radial-gradient(32vmax 28vmax at 60% 50%,rgba(255,157,201,.22),transparent 70%)}
+
+/* 유리 표면 */
+.card,.stat,.facts,.panel,.cert,.btn,.info div{position:relative;isolation:isolate}
+.card,.stat,.facts,.panel{background:var(--g-fill);border:0;box-shadow:var(--g-bevel),var(--g-lift)}
+.card::before,.stat::before,.facts::before,.panel::before,.cert::before,.btn::before,.info div::before,.nav .wrap::before,.finder>.wrap::before,.totop::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1px;background:var(--g-rim);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.card{transition:opacity .9s ease,transform .9s ease,box-shadow .3s,translate .4s cubic-bezier(.2,.9,.3,1.3)}
+@media (hover:hover){
+  .card:hover{border-color:transparent;translate:0 -3px;box-shadow:var(--g-bevel),0 0 0 .5px rgba(20,45,110,.08),0 24px 46px -22px rgba(20,45,110,.42)}
+  .card::after,.stat::after,.cert::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(255,255,255,.6),transparent 65%)}
+  .card:hover::after,.stat:hover::after,.cert:hover::after{opacity:1}
+}
+
+/* 메뉴: 떠 있는 유리 캡슐 */
+.nav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:10px 12px 0;pointer-events:none}
+.nav .wrap{pointer-events:auto;position:relative;height:60px;max-width:1096px;padding:0 7px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34));-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-bevel),var(--g-lift)}
+.logo .badge{background:radial-gradient(120% 120% at 30% 18%,#5D95FF,#1E66FF 48%,#1450D8);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -3px 6px rgba(0,25,110,.3)}
+.menu a{transition:background .2s,color .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.menu a:hover{background:rgba(255,255,255,.7);box-shadow:var(--g-bevel)}
+.menu a.cta,.btn.fill{background:var(--g-tint);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -2px 6px rgba(255,255,255,.14),0 10px 22px -10px rgba(30,102,255,.75)}
+.menu a.cta:hover,.btn.fill:hover{background:linear-gradient(180deg,rgba(96,152,255,.96),rgba(30,102,255,.96));color:#fff}
+
+/* 버튼 */
+.btn{border:0;background:rgba(255,255,255,.52);color:var(--blue);box-shadow:var(--g-bevel),var(--g-lift);transition:background .2s,color .2s,box-shadow .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{background:rgba(255,255,255,.85);color:var(--deep)}
+.btn:active,.menu a:active,.chip:active,.cert:active{scale:.96}
+
+/* 표지 */
+.hero{padding-top:58px}
+.kv .mark{position:relative;background:radial-gradient(120% 120% at 30% 18%,#5D95FF,#1E66FF 46%,#1450D8);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -8px 18px rgba(0,25,110,.32),inset 0 0 0 1px rgba(255,255,255,.3),0 24px 46px -18px rgba(30,102,255,.8)}
+.kv .mark::after{content:"";position:absolute;left:16%;right:16%;top:5%;height:40%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.reel .shot{border-radius:18px;box-shadow:0 12px 24px -16px rgba(10,30,90,.55)}
+.reel .shot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.28)}
+
+/* 소개 */
+.about{background:none}
+.venn circle{stroke:rgba(255,255,255,.7);stroke-width:1.5}
+.stat b{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* 사업 영역 */
+.svc .no{color:rgba(255,255,255,.75)}
+.svc li{background:rgba(30,102,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.brands span{border:0;background:var(--g-hi);box-shadow:var(--g-bevel),0 0 0 .5px rgba(20,45,110,.08),0 4px 12px -6px rgba(20,45,110,.28)}
+.cert{border:0;background:var(--g-hi);box-shadow:var(--g-bevel),0 0 0 .5px rgba(20,45,110,.08),0 8px 18px -12px rgba(20,45,110,.35)}
+.cert:hover{box-shadow:var(--g-bevel),0 0 0 .5px rgba(20,45,110,.08),0 18px 32px -16px rgba(20,45,110,.42)}
+.cert .paper{background:rgba(30,102,255,.07)}
+.cert .zoom{background:rgba(255,255,255,.8);box-shadow:var(--g-bevel),0 3px 10px -5px rgba(0,0,0,.35)}
+
+/* 포트폴리오: 떠 있는 유리 필터 바 */
+.finder{background:none;border:0;top:70px;padding:8px 0 0}
+.finder>.wrap{position:relative;width:min(1096px,calc(100% - 24px));padding:10px 12px 6px;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.4));-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-bevel),var(--g-lift)}
+.finder input{border:0;background-color:rgba(255,255,255,.62);box-shadow:inset 0 1px 3px rgba(20,45,110,.14),inset 0 0 0 1px rgba(255,255,255,.75)}
+.finder input:focus{background-color:#fff;box-shadow:0 0 0 2px var(--blue)}
+.chip{transition:background .2s,color .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.chip:hover{background:rgba(255,255,255,.7)}
+.chip.on,.chip.on:hover{background:var(--g-tint);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 6px 14px -6px rgba(30,102,255,.7)}
+.cat,.work{scroll-margin-top:200px}
+.work .ph{z-index:1}
+.work.flash{box-shadow:0 0 0 3px rgba(30,102,255,.45),var(--g-lift)}
+.work .ph .cnt{background:rgba(14,22,48,.4);-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.14)}
+
+/* 문의: 파랑 위 투명 유리 */
+.info div{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06));color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 16px 32px -20px rgba(0,20,90,.7)}
+.info small{color:rgba(255,255,255,.75)}
+.info a:hover{color:var(--sky)}
+.cover .btn{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 24px -14px rgba(0,20,90,.6)}
+.cover .btn:hover{background:rgba(255,255,255,.26);color:#fff}
+.cover .btn.fill{background:linear-gradient(180deg,#fff,rgba(232,241,255,.94));color:var(--cover)}
+.cover .btn.fill:hover{background:#fff;color:var(--deep)}
+
+/* 맨 위로 */
+.totop{background:linear-gradient(180deg,rgba(70,134,255,.8),rgba(22,92,245,.8));-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 10px 24px -10px rgba(30,102,255,.7);transition:none}
+
+/* 팝업: 흐려진 화면 위 유리 시트 */
+.viewer::backdrop,.cviewer::backdrop{background:rgba(16,28,64,.34);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.viewer{background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.7));box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 0 0 .5px rgba(255,255,255,.5),0 40px 90px -30px rgba(10,30,90,.6)}
+.vmedia{background:rgba(8,14,34,.88)}
+.vthumbs button{background:rgba(255,255,255,.12)}
+.vnav,.vclose{background:rgba(255,255,255,.55);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.35),0 6px 18px -8px rgba(0,0,0,.45)}
+.vnav:hover,.vclose:hover{background:rgba(255,255,255,.85)}
+.vcount{background:rgba(10,16,36,.4);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.vcat{background:rgba(255,255,255,.62);box-shadow:var(--g-bevel),0 0 0 .5px rgba(20,45,110,.1)}
+.vevents button{border:0;background:rgba(255,255,255,.58);box-shadow:var(--g-bevel),0 0 0 .5px rgba(20,45,110,.12),0 4px 12px -6px rgba(20,45,110,.28)}
+.vevents button:hover:not(:disabled){background:rgba(255,255,255,.92);color:var(--blue)}
+
+@media (max-width:640px){
+  .chips{margin-inline:-12px;padding-inline:12px}
+  .hero{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){.card,.btn,.chip,.menu a{transition:none}.card:hover{translate:none}}
 </style>
 </head>
 <body>
@@ -308,12 +415,13 @@ html.lock{overflow:hidden}
     <p class="quote rv">ONUSP는 <span>우리가 나아갈 방향</span> 위에서,<i class="ln">사람과 사람을 연결해 <i class="nw">의미 있는 변화를 만들어갑니다.</i></i></p>
     <figure class="venn rv" aria-label="ON(방향)과 US(우리)가 책임으로, US(우리)와 P(사람)가 차별화된 고유의 강점으로 겹쳐 ONUSP가 됩니다">
       <svg viewBox="0 -34 500 274" aria-hidden="true">
-        <defs><clipPath id="vA"><circle cx="110" cy="120" r="100"/></clipPath><clipPath id="vB"><circle cx="250" cy="120" r="100"/></clipPath></defs>
+        <defs><radialGradient id="vG" cx=".34" cy=".26" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="vA"><circle cx="110" cy="120" r="100"/></clipPath><clipPath id="vB"><circle cx="250" cy="120" r="100"/></clipPath></defs>
         <circle cx="110" cy="120" r="100" fill="#7FD6FF"/>
         <circle cx="250" cy="120" r="100" fill="#9EE58F"/>
         <circle cx="390" cy="120" r="100" fill="#FFB347"/>
         <circle cx="250" cy="120" r="100" fill="#00D3B8" clip-path="url(#vA)"/>
         <circle cx="390" cy="120" r="100" fill="#FF9DC9" clip-path="url(#vB)"/>
+        <g fill="url(#vG)" stroke="none"><circle cx="110" cy="120" r="100"/><circle cx="250" cy="120" r="100"/><circle cx="390" cy="120" r="100"/></g>
         <g font-family="Noto Sans KR, sans-serif" text-anchor="middle">
           <text x="88" y="132" font-size="50" font-weight="900" fill="#fff">ON</text>
           <text x="250" y="132" font-size="50" font-weight="900" fill="#fff">US</text>
@@ -539,7 +647,7 @@ let cat = '';
 chips.innerHTML = [['','전체',WORKS.length], ...CATS.map(([k,l]) => [k,l,WORKS.filter(w => w[0]===k).length])]
   .map(([k,l,n]) => `<button type="button" class="chip${k?'':' on'}" data-cat="${k}">${esc(l)}<b>${n}</b></button>`).join('');
 const finder = document.querySelector('.finder');
-const toList = () => { const top = list.getBoundingClientRect().top + scrollY - finder.offsetHeight - 70; if (scrollY > top) scrollTo({top, behavior:'smooth'}); };
+const toList = () => { const top = list.getBoundingClientRect().top + scrollY - finder.offsetHeight - 80; if (scrollY > top) scrollTo({top, behavior:'smooth'}); };
 function apply(scroll) {
   const t = q.value.replace(/\s/g,'').toLowerCase();
   let shown = 0;
@@ -757,6 +865,7 @@ $v('cvStage').addEventListener('pointerup', e => {
 $v('cvStage').addEventListener('pointercancel', () => { csw = null; });
 
 const totop = document.getElementById('totop');
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const c = e.target.closest && e.target.closest('.card,.stat,.cert'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, {passive:true});
 addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 700), {passive:true});
 totop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
 }
