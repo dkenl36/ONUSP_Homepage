@@ -99,7 +99,7 @@ a{color:inherit}
 .venn-cap{text-align:center;margin-top:10px;font-weight:700;color:var(--blue);font-size:17px;line-height:1.7}
 .about p.body{margin:26px auto 0;max-width:720px;color:var(--ink2);line-height:1.95;text-align:center}
 .about p.body span{display:block;text-wrap:balance}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:32px}
 .stat{padding:20px 6px;text-align:center;background:#fff;border-radius:18px;border:1px solid var(--line)}
 .stat b{display:block;font-size:clamp(26px,7vw,34px);font-weight:900;color:var(--blue);line-height:1.1;letter-spacing:-.02em}
 .stat:first-child b{color:var(--green)}.stat:last-child b{color:var(--orange)}
@@ -438,7 +438,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <p class="body rv"><span>브랜드와 세상과의 연결을 꿈꾸는 일은 언제나 즐겁습니다.</span><span>꿈에서 그치지 않고 여러분이 꿈꾸는 연결을 실현해 오늘보다 나은 내일을 만드는 일이 우리를 가슴 뛰게 만들죠.</span><span>브랜드 메이커스 오너스피는 브랜드와 세상과의 연결을 통해 의미 있는 변화를 꿈꿉니다.</span></p>
     <div class="stats rv">
       <div class="stat"><b>2021</b><small>설립</small></div>
-      <div class="stat"><b id="statWorks">0</b><small>수행 프로젝트</small></div>
       <div class="stat"><b>4</b><small>기업 인증</small></div>
     </div>
     <dl class="facts rv">
@@ -620,7 +619,6 @@ const WORKS = [
  ['kids','2023.10','2023.10.27 – 28','아이가 행복입니다 해피투게더 경북','조선일보','안동시 탈춤공원','경상북도와 안동시가 주최하고 조선일보가 주관한 가족 참여형 문화 행사. 이틀간 2,000여 명이 찾았고, 12가지 체험과 공연을 운영했습니다.','p71'],
  ['kids','2026.05','2026.05.05','우리금융 우리드림 스포츠데이','우리금융그룹','인천 송림체육관','어린이날을 맞아 아동 200명을 초청해 농구·배구·사격·당구 선수단과 함께한 사회공헌 스포츠 체험 행사입니다.','p72']
 ];
-document.getElementById('statWorks').textContent = WORKS.length;
 
 const PENDING = (c,i) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <circle cx="${120+i*6}" cy="200" r="78" fill="${C.s}"/><circle cx="${190+i*6}" cy="200" r="78" fill="${C.g}" opacity=".9"/><circle cx="${260+i*4}" cy="200" r="78" fill="${C.o}" opacity=".85"/>
