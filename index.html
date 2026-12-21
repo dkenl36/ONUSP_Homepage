@@ -161,13 +161,10 @@ a{color:inherit}
 .chip:hover{background:var(--soft);color:var(--ink)}
 .chip.on,.chip.on:hover{background:var(--blue);color:#fff}
 .chip.on::before,.chip.on+.chip::before{opacity:0}
-.chip b{font-size:12px;color:var(--mute);margin-left:3px}
-.chip.on b{color:rgba(255,255,255,.8)}
 
 .cat{padding-top:40px;scroll-margin-top:170px}
 .cat-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
 .cat-head h3{font-size:19px;font-weight:900;letter-spacing:-.02em}
-.cat-head small{font-size:13px;color:var(--mute);font-weight:500}
 .cat-head i{width:12px;height:12px;border-radius:50%;flex:none;align-self:center}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .work{padding:0;overflow:hidden;scroll-margin-top:170px}
@@ -629,7 +626,7 @@ const CAM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const list = document.getElementById('list');
 list.innerHTML = CATS.map(([k,label,col]) => {
   const items = WORKS.filter(w => w[0] === k).sort((a,b) => b[1].localeCompare(a[1]));
-  return `<section class="cat" data-cat="${k}"><div class="cat-head rv"><i style="background:${col}"></i><h3>${esc(label)}</h3><small>${items.length}건</small></div><div class="grid3">` +
+  return `<section class="cat" data-cat="${k}"><div class="cat-head rv"><i style="background:${col}"></i><h3>${esc(label)}</h3></div><div class="grid3">` +
     items.map(([,,date,title,brand,place,desc,img],i) => `<article class="card work rv" id="w-${img}" data-q="${esc((title+brand+place+label).replace(/\s/g,'').toLowerCase())}">
       <div class="ph">${img ? `<img src="photos/${img}.jpg" alt="${esc(title)} 현장 사진" loading="lazy" width="640" height="360"><span class="cnt">${CAM}${1 + (MORE[img] || 0)}</span>` : PENDING(col,i%4)}</div>
       <div class="body"><div class="meta"><b>${esc(brand)}</b><time>${esc(date)}</time></div>
@@ -639,8 +636,8 @@ list.innerHTML = CATS.map(([k,label,col]) => {
 // 찾기: 분야 칩 + 검색
 const q = document.getElementById('q'), chips = document.getElementById('chips'), empty = document.getElementById('empty');
 let cat = '';
-chips.innerHTML = [['','전체',WORKS.length], ...CATS.map(([k,l]) => [k,l,WORKS.filter(w => w[0]===k).length])]
-  .map(([k,l,n]) => `<button type="button" class="chip${k?'':' on'}" data-cat="${k}">${esc(l)}<b>${n}</b></button>`).join('');
+chips.innerHTML = [['','전체'], ...CATS]
+  .map(([k,l]) => `<button type="button" class="chip${k?'':' on'}" data-cat="${k}">${esc(l)}</button>`).join('');
 const finder = document.querySelector('.finder');
 const toList = () => { const top = list.getBoundingClientRect().top + scrollY - finder.offsetHeight - 80; if (scrollY > top) scrollTo({top, behavior:'smooth'}); };
 function apply(scroll) {
